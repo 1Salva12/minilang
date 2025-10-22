@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen - Automatas I</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f3f4f6; padding:40px }
+        .container { background: #fff; padding:24px; border-radius:8px; max-width:520px; margin:0 auto }
+        .resultado { white-space: pre-wrap; font-family: 'Courier New', monospace; background:#f9fafb; padding:12px; border-left:4px solid #3b82f6; margin-top:16px }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Examen - Autómatas I</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="x">Valor de X:</label>
+        <input type="number" name="x" value="{{ x }}" required>
+
+        <label for="y">Valor de Y:</label>
+        <input type="number" name="y" value="{{ y }}" required>
+
+        <button type="submit">Calcular</button>
+    </form>
+
+    {% if resultado is not none %}
+    <div class="resultado">
+Resultados:
+
+x  = {{ x0 }}
+y  = {{ y0 }}
+
+z = x * y + 10
+z = {{ z }}
+
+x = x + 1
+x = {{ x_final }}
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
